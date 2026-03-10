@@ -1,0 +1,3915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILENT..MARK | Enterprise Management System</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   SILENT..MARK — MASTER STYLESHEET
+   Theme: Midnight & Silver
+   ═══════════════════════════════════════════════════════════ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --midnight-deep: #05050f;
+    --midnight-dark: #0a0a1a;
+    --midnight-primary: #0d0d2b;
+    --midnight-medium: #141432;
+    --midnight-light: #1a1a3e;
+    --midnight-lighter: #22224a;
+    --midnight-accent: #2d2d5e;
+    --midnight-glow: #3a3a7a;
+    --silver-dark: #7a7a8a;
+    --silver-medium: #a0a0b0;
+    --silver-primary: #c0c0d0;
+    --silver-light: #d8d8e8;
+    --silver-bright: #e8e8f0;
+    --silver-white: #f0f0f8;
+    --accent-blue: #4a6cf7;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00e676;
+    --accent-red: #ff3d71;
+    --accent-orange: #ffaa00;
+    --accent-purple: #a855f7;
+    --glass-bg: rgba(20, 20, 50, 0.6);
+    --glass-border: rgba(192, 192, 208, 0.1);
+    --shadow-primary: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(74, 108, 247, 0.15);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--midnight-deep);
+    color: var(--silver-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ═══════════ SCROLLBAR ═══════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--midnight-dark); }
+::-webkit-scrollbar-thumb {
+    background: var(--midnight-glow);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ═══════════ ANIMATED BACKGROUND ═══════════ */
+.bg-animation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-animation .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.08;
+    animation: floatOrb 20s ease-in-out infinite;
+}
+
+.bg-animation .orb:nth-child(1) {
+    width: 600px; height: 600px;
+    background: var(--accent-blue);
+    top: -200px; left: -200px;
+    animation-delay: 0s;
+}
+
+.bg-animation .orb:nth-child(2) {
+    width: 400px; height: 400px;
+    background: var(--accent-purple);
+    top: 50%; right: -100px;
+    animation-delay: -7s;
+    animation-duration: 25s;
+}
+
+.bg-animation .orb:nth-child(3) {
+    width: 500px; height: 500px;
+    background: var(--accent-cyan);
+    bottom: -200px; left: 30%;
+    animation-delay: -14s;
+    animation-duration: 30s;
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(100px, -50px) scale(1.1); }
+    50% { transform: translate(-50px, 100px) scale(0.9); }
+    75% { transform: translate(80px, 50px) scale(1.05); }
+}
+
+/* ═══════════════════════════════════
+   LOGIN PAGE
+   ═══════════════════════════════════ */
+#loginPage {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--midnight-deep);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#loginPage.hidden {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.login-grid-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        linear-gradient(rgba(74, 108, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 108, 247, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+    width: 460px;
+    max-width: 95%;
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-logo .logo-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 10px 40px rgba(74, 108, 247, 0.3);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+    0%, 100% { box-shadow: 0 10px 40px rgba(74, 108, 247, 0.3); }
+    50% { box-shadow: 0 10px 60px rgba(74, 108, 247, 0.5); }
+}
+
+.login-logo h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--silver-bright), var(--silver-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-logo h1 .dot {
+    color: var(--accent-blue);
+    -webkit-text-fill-color: var(--accent-blue);
+}
+
+.login-logo p {
+    color: var(--silver-dark);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+.login-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-primary);
+}
+
+.login-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--silver-bright);
+    margin-bottom: 8px;
+}
+
+.login-card .subtitle {
+    color: var(--silver-dark);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--silver-medium);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--midnight-dark);
+    border: 1px solid var(--midnight-lighter);
+    border-radius: 12px;
+    color: var(--silver-bright);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+}
+
+.form-group input::placeholder {
+    color: var(--midnight-glow);
+}
+
+.form-group select option {
+    background: var(--midnight-dark);
+    color: var(--silver-primary);
+}
+
+.state-select-group {
+    display: none;
+    margin-bottom: 20px;
+}
+
+.state-select-group.visible {
+    display: block;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(74, 108, 247, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    justify-content: center;
+}
+
+.role-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.role-badge.owner { background: rgba(168, 85, 247, 0.15); color: #a855f7; border-color: rgba(168, 85, 247, 0.3); }
+.role-badge.director { background: rgba(74, 108, 247, 0.15); color: #4a6cf7; border-color: rgba(74, 108, 247, 0.3); }
+.role-badge.ceo { background: rgba(0, 212, 255, 0.15); color: #00d4ff; border-color: rgba(0, 212, 255, 0.3); }
+.role-badge.manager { background: rgba(0, 230, 118, 0.15); color: #00e676; border-color: rgba(0, 230, 118, 0.3); }
+.role-badge.employee { background: rgba(255, 170, 0, 0.15); color: #ffaa00; border-color: rgba(255, 170, 0, 0.3); }
+.role-badge.customer { background: rgba(255, 61, 113, 0.15); color: #ff3d71; border-color: rgba(255, 61, 113, 0.3); }
+
+.role-badge:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.2);
+}
+
+/* ═══════════════════════════════════
+   MAIN APP LAYOUT
+   ═══════════════════════════════════ */
+#mainApp {
+    display: none;
+    min-height: 100vh;
+}
+
+#mainApp.active {
+    display: flex;
+}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--midnight-dark);
+    border-right: 1px solid var(--glass-border);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--silver-bright);
+    letter-spacing: 3px;
+}
+
+.sidebar-brand span {
+    font-size: 10px;
+    color: var(--silver-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sidebar-user {
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.user-avatar.owner { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+.user-avatar.director { background: linear-gradient(135deg, #4a6cf7, #3b52cc); }
+.user-avatar.ceo { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+.user-avatar.manager { background: linear-gradient(135deg, #00e676, #00b85c); }
+.user-avatar.employee { background: linear-gradient(135deg, #ffaa00, #cc8800); }
+.user-avatar.customer { background: linear-gradient(135deg, #ff3d71, #cc2255); }
+
+.user-details h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--silver-bright);
+}
+
+.user-role-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.user-role-tag.owner { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+.user-role-tag.director { background: rgba(74, 108, 247, 0.2); color: #4a6cf7; }
+.user-role-tag.ceo { background: rgba(0, 212, 255, 0.2); color: #00d4ff; }
+.user-role-tag.manager { background: rgba(0, 230, 118, 0.2); color: #00e676; }
+.user-role-tag.employee { background: rgba(255, 170, 0, 0.2); color: #ffaa00; }
+.user-role-tag.customer { background: rgba(255, 61, 113, 0.2); color: #ff3d71; }
+
+.user-state {
+    font-size: 11px;
+    color: var(--silver-dark);
+    margin-top: 4px;
+}
+
+.sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.nav-section {
+    margin-bottom: 24px;
+}
+
+.nav-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--midnight-glow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 12px;
+    margin-bottom: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--silver-medium);
+    position: relative;
+}
+
+.nav-item:hover {
+    background: var(--midnight-light);
+    color: var(--silver-bright);
+}
+
+.nav-item.active {
+    background: rgba(74, 108, 247, 0.12);
+    color: var(--accent-blue);
+}
+
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: var(--accent-blue);
+    border-radius: 0 3px 3px 0;
+}
+
+.nav-item .icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.nav-item .badge {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+.nav-item .badge.red { background: var(--accent-red); }
+.nav-item .badge.green { background: var(--accent-green); color: #000; }
+
+.nav-item.locked {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.nav-item.locked:hover {
+    background: transparent;
+    color: var(--silver-medium);
+}
+
+.nav-item .lock-icon {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--accent-red);
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--glass-border);
+    flex-shrink: 0;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-red);
+    width: 100%;
+    border: none;
+    background: rgba(255, 61, 113, 0.08);
+    font-family: 'Inter', sans-serif;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 61, 113, 0.15);
+}
+
+/* ═══════════ MAIN CONTENT ═══════════ */
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 70px;
+    background: rgba(5, 5, 15, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar-left h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--silver-bright);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--silver-dark);
+}
+
+.breadcrumb .sep { color: var(--midnight-glow); }
+.breadcrumb .current { color: var(--accent-blue); font-weight: 600; }
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--midnight-light);
+    border: 1px solid var(--glass-border);
+    color: var(--silver-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.topbar-btn:hover {
+    background: var(--midnight-lighter);
+    color: var(--silver-bright);
+}
+
+.topbar-btn .notif-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-red);
+    border-radius: 50%;
+    border: 2px solid var(--midnight-dark);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--midnight-light);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    width: 280px;
+}
+
+.search-bar input {
+    background: none;
+    border: none;
+    color: var(--silver-bright);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    width: 100%;
+}
+
+.search-bar input::placeholder {
+    color: var(--midnight-glow);
+}
+
+.search-bar .search-icon {
+    color: var(--silver-dark);
+    font-size: 16px;
+}
+
+/* ═══════════ PAGE CONTENT ═══════════ */
+.page-content {
+    padding: 32px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════ DASHBOARD CARDS ═══════════ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+}
+
+.stat-card.blue::before { background: var(--accent-blue); }
+.stat-card.green::before { background: var(--accent-green); }
+.stat-card.purple::before { background: var(--accent-purple); }
+.stat-card.orange::before { background: var(--accent-orange); }
+.stat-card.cyan::before { background: var(--accent-cyan); }
+.stat-card.red::before { background: var(--accent-red); }
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+    border-color: rgba(74, 108, 247, 0.2);
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.stat-card.blue .stat-card-icon { background: rgba(74, 108, 247, 0.15); color: var(--accent-blue); }
+.stat-card.green .stat-card-icon { background: rgba(0, 230, 118, 0.15); color: var(--accent-green); }
+.stat-card.purple .stat-card-icon { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+.stat-card.orange .stat-card-icon { background: rgba(255, 170, 0, 0.15); color: var(--accent-orange); }
+.stat-card.cyan .stat-card-icon { background: rgba(0, 212, 255, 0.15); color: var(--accent-cyan); }
+.stat-card.red .stat-card-icon { background: rgba(255, 61, 113, 0.15); color: var(--accent-red); }
+
+.stat-card-trend {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.stat-card-trend.up { background: rgba(0, 230, 118, 0.1); color: var(--accent-green); }
+.stat-card-trend.down { background: rgba(255, 61, 113, 0.1); color: var(--accent-red); }
+
+.stat-card-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--silver-bright);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-card-label {
+    font-size: 13px;
+    color: var(--silver-dark);
+    font-weight: 500;
+}
+
+/* ═══════════ CONTENT PANELS ═══════════ */
+.panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.panel-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--silver-bright);
+}
+
+.panel-header .panel-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.panel-body {
+    padding: 24px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+}
+
+.btn-primary:hover {
+    background: #3b5ce4;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--silver-medium);
+    border-color: var(--midnight-lighter);
+}
+
+.btn-outline:hover {
+    background: var(--midnight-light);
+    color: var(--silver-bright);
+}
+
+.btn-success { background: var(--accent-green); color: #000; }
+.btn-danger { background: var(--accent-red); color: #fff; }
+.btn-warning { background: var(--accent-orange); color: #000; }
+
+/* ═══════════ TABLE STYLES ═══════════ */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--silver-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(10, 10, 26, 0.5);
+}
+
+.data-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--silver-primary);
+}
+
+.data-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(74, 108, 247, 0.04);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.active { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); }
+.status-badge.inactive { background: rgba(255, 61, 113, 0.12); color: var(--accent-red); }
+.status-badge.pending { background: rgba(255, 170, 0, 0.12); color: var(--accent-orange); }
+.status-badge.online { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); }
+.status-badge.offline { background: rgba(255, 61, 113, 0.12); color: var(--accent-red); }
+.status-badge.away { background: rgba(255, 170, 0, 0.12); color: var(--accent-orange); }
+
+/* ═══════════ GRID LAYOUTS ═══════════ */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+/* ═══════════════════════════════════
+   RFID STAFF TRACKING SYSTEM
+   ═══════════════════════════════════ */
+.tracking-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(74, 108, 247, 0.08));
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    border-radius: 16px;
+}
+
+.tracking-header .track-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+}
+
+.tracking-header .track-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--silver-bright);
+}
+
+.tracking-header .track-info p {
+    font-size: 13px;
+    color: var(--silver-dark);
+    margin-top: 2px;
+}
+
+.tracking-header .track-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tracking-header .track-status .pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0); }
+}
+
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.device-card {
+    background: var(--midnight-medium);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.device-card:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.08);
+}
+
+.device-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.device-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--silver-bright);
+}
+
+.device-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.device-status.online { background: var(--accent-green); box-shadow: 0 0 8px rgba(0, 230, 118, 0.5); }
+.device-status.offline { background: var(--accent-red); }
+
+.device-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 12px;
+}
+
+.device-detail .label { color: var(--silver-dark); }
+.device-detail .value { color: var(--silver-primary); font-weight: 500; font-family: 'JetBrains Mono', monospace; }
+
+.scan-log {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.scan-entry {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.2s ease;
+}
+
+.scan-entry:hover {
+    background: rgba(0, 212, 255, 0.04);
+}
+
+.scan-entry .scan-type {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.scan-entry .scan-type.check-in {
+    background: rgba(0, 230, 118, 0.12);
+    color: var(--accent-green);
+}
+
+.scan-entry .scan-type.check-out {
+    background: rgba(255, 61, 113, 0.12);
+    color: var(--accent-red);
+}
+
+.scan-entry .scan-info {
+    flex: 1;
+}
+
+.scan-entry .scan-info .name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--silver-bright);
+}
+
+.scan-entry .scan-info .details {
+    font-size: 12px;
+    color: var(--silver-dark);
+    margin-top: 2px;
+}
+
+.scan-entry .scan-time {
+    font-size: 12px;
+    color: var(--silver-dark);
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+}
+
+.scan-entry .scan-time .time {
+    color: var(--silver-primary);
+    font-weight: 500;
+}
+
+/* Architecture Diagram */
+.arch-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.arch-node {
+    background: var(--midnight-medium);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    min-width: 140px;
+    transition: all 0.3s ease;
+}
+
+.arch-node:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+.arch-node .node-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.arch-node .node-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--silver-bright);
+    margin-bottom: 4px;
+}
+
+.arch-node .node-desc {
+    font-size: 11px;
+    color: var(--silver-dark);
+}
+
+.arch-arrow {
+    font-size: 24px;
+    color: var(--accent-cyan);
+    animation: arrowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* ═══════════ LIVE FLOOR MAP ═══════════ */
+.floor-map {
+    background: var(--midnight-dark);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.floor-map-grid {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        linear-gradient(rgba(74, 108, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 108, 247, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.map-zone {
+    position: absolute;
+    background: rgba(74, 108, 247, 0.06);
+    border: 1px dashed rgba(74, 108, 247, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.map-zone .zone-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.map-person {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.map-person:hover {
+    transform: scale(1.3);
+    z-index: 3;
+}
+
+.map-person .person-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    animation: personPulse 2s ease-in-out infinite;
+}
+
+@keyframes personPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.5); opacity: 0; }
+}
+
+.map-person .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--midnight-primary);
+    border: 1px solid var(--glass-border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    margin-bottom: 8px;
+    color: var(--silver-bright);
+}
+
+.map-person:hover .tooltip {
+    opacity: 1;
+}
+
+/* ═══════════════════════════════════
+   CUSTOMER PORTAL
+   ═══════════════════════════════════ */
+.customer-hero {
+    background: linear-gradient(135deg, var(--midnight-light), var(--midnight-primary));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.customer-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(74, 108, 247, 0.08), transparent 50%);
+}
+
+.customer-hero h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--silver-bright);
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.customer-hero p {
+    color: var(--silver-dark);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.customer-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.customer-action-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.customer-action-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(74, 108, 247, 0.3);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.customer-action-card .action-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 16px;
+}
+
+.customer-action-card:nth-child(1) .action-icon { background: rgba(74, 108, 247, 0.15); color: var(--accent-blue); }
+.customer-action-card:nth-child(2) .action-icon { background: rgba(0, 230, 118, 0.15); color: var(--accent-green); }
+.customer-action-card:nth-child(3) .action-icon { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+.customer-action-card:nth-child(4) .action-icon { background: rgba(0, 212, 255, 0.15); color: var(--accent-cyan); }
+
+.customer-action-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--silver-bright);
+    margin-bottom: 8px;
+}
+
+.customer-action-card p {
+    font-size: 13px;
+    color: var(--silver-dark);
+    line-height: 1.5;
+}
+
+/* ═══════════ ACCESS MATRIX ═══════════ */
+.access-matrix {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.access-matrix thead th {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--silver-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--glass-border);
+    text-align: center;
+    background: rgba(10, 10, 26, 0.5);
+}
+
+.access-matrix thead th:first-child {
+    text-align: left;
+}
+
+.access-matrix tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: center;
+    color: var(--silver-primary);
+}
+
+.access-matrix tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.access-check {
+    color: var(--accent-green);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.access-cross {
+    color: var(--accent-red);
+    opacity: 0.4;
+    font-size: 14px;
+}
+
+.access-limited {
+    color: var(--accent-orange);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ═══════════ STATE BRANCH MAP ═══════════ */
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.branch-card {
+    background: var(--midnight-medium);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.branch-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(74, 108, 247, 0.3);
+}
+
+.branch-card .branch-state {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--silver-bright);
+    margin-bottom: 8px;
+}
+
+.branch-card .branch-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-blue);
+    margin-bottom: 12px;
+}
+
+.branch-card .branch-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--silver-dark);
+}
+
+.branch-card .branch-stats span {
+    color: var(--silver-primary);
+    font-weight: 600;
+}
+
+/* ═══════════ FORMS ═══════════ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-field {
+    margin-bottom: 16px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--silver-medium);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--midnight-dark);
+    border: 1px solid var(--midnight-lighter);
+    border-radius: 10px;
+    color: var(--silver-bright);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ═══════════ MODAL ═══════════ */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 5, 15, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background: var(--midnight-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    width: 500px;
+    max-width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--silver-bright);
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--midnight-light);
+    border: none;
+    color: var(--silver-medium);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* ═══════════ CHART PLACEHOLDERS ═══════════ */
+.chart-container {
+    padding: 20px;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 200px;
+    padding: 0 10px;
+}
+
+.bar {
+    flex: 1;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+    min-width: 20px;
+}
+
+.bar:hover {
+    filter: brightness(1.3);
+}
+
+.bar .bar-label {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--silver-dark);
+    white-space: nowrap;
+}
+
+.bar .bar-value {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--silver-primary);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.bar:hover .bar-value { opacity: 1; }
+
+/* ═══════════ ACTIVITY FEED ═══════════ */
+.activity-feed {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.activity-dot-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.activity-dot.blue { background: var(--accent-blue); }
+.activity-dot.green { background: var(--accent-green); }
+.activity-dot.orange { background: var(--accent-orange); }
+.activity-dot.red { background: var(--accent-red); }
+.activity-dot.purple { background: var(--accent-purple); }
+
+.activity-line {
+    width: 2px;
+    flex: 1;
+    background: var(--midnight-lighter);
+}
+
+.activity-content h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--silver-bright);
+    margin-bottom: 4px;
+}
+
+.activity-content p {
+    font-size: 12px;
+    color: var(--silver-dark);
+}
+
+.activity-content .time {
+    font-size: 11px;
+    color: var(--midnight-glow);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+.mobile-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--midnight-light);
+    border: 1px solid var(--glass-border);
+    color: var(--silver-medium);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+@media (max-width: 1024px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .search-bar {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .page-content {
+        padding: 16px;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-hero {
+        padding: 32px 20px;
+    }
+
+    .customer-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-diagram {
+        flex-direction: column;
+    }
+
+    .arch-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+/* ═══════════ TAB SYSTEM (for sub-pages) ═══════════ */
+.tab-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--glass-border);
+    overflow-x: auto;
+    padding-bottom: 0;
+}
+
+.tab-item {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--silver-dark);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tab-item:hover {
+    color: var(--silver-primary);
+}
+
+.tab-item.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+}
+
+/* ═══════════ PRODUCT GRID (Customer) ═══════════ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(74, 108, 247, 0.3);
+}
+
+.product-img {
+    height: 160px;
+    background: linear-gradient(135deg, var(--midnight-light), var(--midnight-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.product-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--silver-bright);
+    margin-bottom: 6px;
+}
+
+.product-info .price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin-bottom: 12px;
+}
+
+.product-info .product-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.product-info .product-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(74, 108, 247, 0.3);
+}
+
+/* ═══════════ ADDITIONAL UTILITIES ═══════════ */
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-32 { margin-bottom: 32px; }
+.flex { display: flex; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.gap-12 { gap: 12px; }
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--silver-dark);
+}
+
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state h4 {
+    font-size: 18px;
+    color: var(--silver-medium);
+    margin-bottom: 8px;
+}
+
+/* ═══════════ PROGRESS BAR ═══════════ */
+.progress-bar {
+    height: 6px;
+    background: var(--midnight-lighter);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+}
+
+.progress-fill.blue { background: var(--accent-blue); }
+.progress-fill.green { background: var(--accent-green); }
+.progress-fill.purple { background: var(--accent-purple); }
+.progress-fill.orange { background: var(--accent-orange); }
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN PAGE
+     ═══════════════════════════════════════════ -->
+<div id="loginPage">
+    <div class="login-grid-bg"></div>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-logo">
+            <div class="logo-icon">SM</div>
+            <h1>SILENT<span class="dot">..</span>MARK</h1>
+            <p>Enterprise Management System</p>
+        </div>
+
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to access your dashboard</p>
+
+            <div class="form-group">
+                <label>Access Role</label>
+                <select id="roleSelect" onchange="handleRoleChange()">
+                    <option value="">Select your role...</option>
+                    <option value="owner">🟣 Owner</option>
+                    <option value="director">🔵 Director</option>
+                    <option value="ceo">🔷 CEO</option>
+                    <option value="manager">🟢 Manager</option>
+                    <option value="employee">🟡 Employee</option>
+                    <option value="customer">🔴 Customer</option>
+                </select>
+            </div>
+
+            <div class="state-select-group" id="stateGroup">
+                <div class="form-group">
+                    <label>State / Branch</label>
+                    <select id="stateSelect">
+                        <option value="">Select your state...</option>
+                        <option value="andhra-pradesh">Andhra Pradesh</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="tamil-nadu">Tamil Nadu</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="gujarat">Gujarat</option>
+                        <option value="rajasthan">Rajasthan</option>
+                        <option value="west-bengal">West Bengal</option>
+                        <option value="kerala">Kerala</option>
+                        <option value="telangana">Telangana</option>
+                        <option value="uttar-pradesh">Uttar Pradesh</option>
+                        <option value="punjab">Punjab</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Username / Email</label>
+                <input type="text" id="usernameInput" placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="passwordInput" placeholder="Enter your password">
+            </div>
+
+            <button class="login-btn" onclick="handleLogin()">
+                Access Dashboard →
+            </button>
+
+            <div class="role-badges">
+                <span class="role-badge owner" onclick="quickRole('owner')">Owner</span>
+                <span class="role-badge director" onclick="quickRole('director')">Director</span>
+                <span class="role-badge ceo" onclick="quickRole('ceo')">CEO</span>
+                <span class="role-badge manager" onclick="quickRole('manager')">Manager</span>
+                <span class="role-badge employee" onclick="quickRole('employee')">Employee</span>
+                <span class="role-badge customer" onclick="quickRole('customer')">Customer</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APPLICATION
+     ═══════════════════════════════════════════ -->
+<div id="mainApp">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">SM</div>
+            <div class="sidebar-brand">
+                <h2>SILENT..MARK</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <h4 id="userName">User Name</h4>
+                    <span class="user-role-tag" id="userRoleTag">ROLE</span>
+                    <div class="user-state" id="userStateLabel"></div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <!-- Nav items populated by JS based on role -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="handleLogout()">
+                <span>⏻</span> Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <div class="breadcrumb">
+                        <span>SILENT..MARK</span>
+                        <span class="sep">›</span>
+                        <span class="current" id="breadcrumbCurrent">Dashboard</span>
+                    </div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <button class="topbar-btn">
+                    🔔
+                    <span class="notif-dot"></span>
+                </button>
+                <button class="topbar-btn">⚙</button>
+            </div>
+        </header>
+
+        <div class="page-content" id="pageContent">
+
+            <!-- ═══════════ DASHBOARD SECTION ═══════════ -->
+            <div class="page-section active" id="section-dashboard">
+
+                <!-- OWNER/DIRECTOR/CEO DASHBOARD -->
+                <div id="adminDashboard">
+                    <div class="stats-grid" id="dashboardStats">
+                        <div class="stat-card blue">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">👥</div>
+                                <span class="stat-card-trend up">↑ 12%</span>
+                            </div>
+                            <div class="stat-card-value">2,847</div>
+                            <div class="stat-card-label">Total Employees</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">💰</div>
+                                <span class="stat-card-trend up">↑ 8.5%</span>
+                            </div>
+                            <div class="stat-card-value">₹24.8M</div>
+                            <div class="stat-card-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">🏢</div>
+                                <span class="stat-card-trend up">↑ 2</span>
+                            </div>
+                            <div class="stat-card-value">12</div>
+                            <div class="stat-card-label">Active Branches</div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">📊</div>
+                                <span class="stat-card-trend down">↓ 3%</span>
+                            </div>
+                            <div class="stat-card-value">94.2%</div>
+                            <div class="stat-card-label">Attendance Rate</div>
+                        </div>
+                        <div class="stat-card cyan">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">🛒</div>
+                                <span class="stat-card-trend up">↑ 15%</span>
+                            </div>
+                            <div class="stat-card-value">18,432</div>
+                            <div class="stat-card-label">Total Customers</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div class="stat-card-header">
+                                <div class="stat-card-icon">📋</div>
+                                <span class="stat-card-trend down">↓ 5</span>
+                            </div>
+                            <div class="stat-card-value">23</div>
+                            <div class="stat-card-label">Pending Approvals</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Revenue by Branch</h3>
+                                <div class="panel-actions">
+                                    <button class="btn btn-outline">Weekly</button>
+                                    <button class="btn btn-primary">Monthly</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="bar-chart" style="margin-bottom: 30px;">
+                                    <div class="bar" style="height: 75%; background: var(--accent-blue);"><span class="bar-value">₹3.2M</span><span class="bar-label">MH</span></div>
+                                    <div class="bar" style="height: 60%; background: var(--accent-purple);"><span class="bar-value">₹2.6M</span><span class="bar-label">KA</span></div>
+                                    <div class="bar" style="height: 85%; background: var(--accent-cyan);"><span class="bar-value">₹3.8M</span><span class="bar-label">TN</span></div>
+                                    <div class="bar" style="height: 45%; background: var(--accent-green);"><span class="bar-value">₹1.9M</span><span class="bar-label">DL</span></div>
+                                    <div class="bar" style="height: 55%; background: var(--accent-orange);"><span class="bar-value">₹2.3M</span><span class="bar-label">GJ</span></div>
+                                    <div class="bar" style="height: 70%; background: var(--accent-blue);"><span class="bar-value">₹3.0M</span><span class="bar-label">AP</span></div>
+                                    <div class="bar" style="height: 40%; background: var(--accent-purple);"><span class="bar-value">₹1.7M</span><span class="bar-label">KL</span></div>
+                                    <div class="bar" style="height: 65%; background: var(--accent-cyan);"><span class="bar-value">₹2.8M</span><span class="bar-label">TS</span></div>
+                                    <div class="bar" style="height: 50%; background: var(--accent-green);"><span class="bar-value">₹2.1M</span><span class="bar-label">RJ</span></div>
+                                    <div class="bar" style="height: 35%; background: var(--accent-orange);"><span class="bar-value">₹1.4M</span><span class="bar-label">WB</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Recent Activity</h3>
+                                <button class="btn btn-outline">View All</button>
+                            </div>
+                            <div class="panel-body">
+                                <div class="activity-feed">
+                                    <div class="activity-item">
+                                        <div class="activity-dot-line">
+                                            <div class="activity-dot green"></div>
+                                            <div class="activity-line"></div>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h5>New branch opened in Punjab</h5>
+                                            <p>Director approved the Punjab branch setup</p>
+                                            <div class="time">2 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot-line">
+                                            <div class="activity-dot blue"></div>
+                                            <div class="activity-line"></div>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h5>RFID System updated</h5>
+                                            <p>ESP32 firmware v2.4 deployed to all nodes</p>
+                                            <div class="time">15 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot-line">
+                                            <div class="activity-dot orange"></div>
+                                            <div class="activity-line"></div>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h5>Payroll processed for Karnataka</h5>
+                                            <p>248 employees, Total: ₹4.2M</p>
+                                            <div class="time">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot-line">
+                                            <div class="activity-dot purple"></div>
+                                            <div class="activity-line"></div>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h5>New customer inquiry batch</h5>
+                                            <p>42 new inquiries from Tamil Nadu branch</p>
+                                            <div class="time">3 hours ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot-line">
+                                            <div class="activity-dot red"></div>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h5>Server maintenance scheduled</h5>
+                                            <p>Central database backup at 02:00 AM IST</p>
+                                            <div class="time">5 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUSTOMER DASHBOARD -->
+                <div id="customerDashboard" style="display:none;">
+                    <div class="customer-hero">
+                        <h2>Welcome to SILENT..MARK</h2>
+                        <p>Explore our products, make purchases, submit inquiries, or contact our team.</p>
+                    </div>
+
+                    <div class="customer-actions">
+                        <div class="customer-action-card" onclick="navigateTo('customer-view')">
+                            <div class="action-icon">👁</div>
+                            <h4>View Products</h4>
+                            <p>Browse our complete catalog of products and services</p>
+                        </div>
+                        <div class="customer-action-card" onclick="navigateTo('customer-buy')">
+                            <div class="action-icon">🛒</div>
+                            <h4>Buy Products</h4>
+                            <p>Purchase items directly from our secure platform</p>
+                        </div>
+                        <div class="customer-action-card" onclick="navigateTo('customer-inquire')">
+                            <div class="action-icon">💬</div>
+                            <h4>Inquire</h4>
+                            <p>Submit questions about products or services</p>
+                        </div>
+                        <div class="customer-action-card" onclick="navigateTo('customer-contact')">
+                            <div class="action-icon">📞</div>
+                            <h4>Contact Us</h4>
+                            <p>Reach out to our support team for assistance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ STAFF MANAGEMENT SECTION ═══════════ -->
+            <div class="page-section" id="section-staff">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Staff Management</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;" id="staffBranchLabel">All Branches</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('addStaff')">+ Add Staff</button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Employee Directory</h3>
+                        <div class="panel-actions">
+                            <button class="btn btn-outline">Export</button>
+                            <button class="btn btn-outline">Filter</button>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>ID</th>
+                                    <th>Role</th>
+                                    <th>Branch</th>
+                                    <th>RFID Tag</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:600; color: var(--silver-bright);">Rajesh Kumar</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">EMP-001</td>
+                                    <td>Manager</td>
+                                    <td>Karnataka</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">RF-4A:3B:C2:D1</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td><button class="btn btn-outline" style="padding:4px 10px; font-size:11px;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color: var(--silver-bright);">Priya Sharma</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">EMP-002</td>
+                                    <td>Employee</td>
+                                    <td>Maharashtra</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">RF-7E:2F:A8:B5</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td><button class="btn btn-outline" style="padding:4px 10px; font-size:11px;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color: var(--silver-bright);">Amit Patel</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">EMP-003</td>
+                                    <td>Employee</td>
+                                    <td>Gujarat</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">RF-1C:9D:E4:F7</td>
+                                    <td><span class="status-badge inactive">On Leave</span></td>
+                                    <td><button class="btn btn-outline" style="padding:4px 10px; font-size:11px;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color: var(--silver-bright);">Sneha Reddy</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">EMP-004</td>
+                                    <td>Manager</td>
+                                    <td>Tamil Nadu</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">RF-6B:5A:D3:C8</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td><button class="btn btn-outline" style="padding:4px 10px; font-size:11px;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color: var(--silver-bright);">Vikram Singh</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">EMP-005</td>
+                                    <td>Employee</td>
+                                    <td>Delhi</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">RF-3D:8E:B1:A6</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td><button class="btn btn-outline" style="padding:4px 10px; font-size:11px;">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ RFID STAFF TRACKING SECTION ═══════════ -->
+            <div class="page-section" id="section-tracking">
+                <div class="tracking-header">
+                    <div class="track-icon">📡</div>
+                    <div class="track-info">
+                        <h3>RFID Staff Tracking System</h3>
+                        <p>ESP32 + NFC/RFID • WiFi Connected • Real-time Monitoring</p>
+                    </div>
+                    <div class="track-status">
+                        <div class="pulse-dot"></div>
+                        <span style="color: var(--accent-green);">System Online</span>
+                    </div>
+                </div>
+
+                <!-- System Architecture -->
+                <div class="panel mb-20">
+                    <div class="panel-header">
+                        <h3>System Architecture</h3>
+                        <span class="status-badge active">All Systems Operational</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="arch-diagram">
+                            <div class="arch-node">
+                                <div class="node-icon">💳</div>
+                                <div class="node-title">RFID/NFC Tag</div>
+                                <div class="node-desc">Staff ID Cards<br>13.56 MHz</div>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-node">
+                                <div class="node-icon">📟</div>
+                                <div class="node-title">ESP32 Reader</div>
+                                <div class="node-desc">Microcontroller<br>RC522 Module</div>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-node">
+                                <div class="node-icon">📶</div>
+                                <div class="node-title">WiFi Network</div>
+                                <div class="node-desc">802.11 b/g/n<br>Encrypted</div>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-node">
+                                <div class="node-icon">🗄</div>
+                                <div class="node-title">Central Database</div>
+                                <div class="node-desc">Cloud Server<br>Real-time Sync</div>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-node">
+                                <div class="node-icon">📱</div>
+                                <div class="node-title">Tablet Display</div>
+                                <div class="node-desc">Live Dashboard<br>Touch Interface</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device Status -->
+                <h3 style="color: var(--silver-bright); margin-bottom: 16px; font-size: 16px;">Connected Devices</h3>
+                <div class="device-grid">
+                    <div class="device-card">
+                        <div class="device-card-header">
+                            <span class="device-name">📟 ESP32-Node-01</span>
+                            <span class="device-status online"></span>
+                        </div>
+                        <div class="device-detail"><span class="label">Location</span><span class="value">Main Entrance</span></div>
+                        <div class="device-detail"><span class="label">IP Address</span><span class="value">192.168.1.101</span></div>
+                        <div class="device-detail"><span class="label">Firmware</span><span class="value">v2.4.1</span></div>
+                        <div class="device-detail"><span class="label">Last Scan</span><span class="value">2 sec ago</span></div>
+                        <div class="device-detail"><span class="label">Today's Scans</span><span class="value">347</span></div>
+                    </div>
+                    <div class="device-card">
+                        <div class="device-card-header">
+                            <span class="device-name">📟 ESP32-Node-02</span>
+                            <span class="device-status online"></span>
+                        </div>
+                        <div class="device-detail"><span class="label">Location</span><span class="value">Floor 2 - East Wing</span></div>
+                        <div class="device-detail"><span class="label">IP Address</span><span class="value">192.168.1.102</span></div>
+                        <div class="device-detail"><span class="label">Firmware</span><span class="value">v2.4.1</span></div>
+                        <div class="device-detail"><span class="label">Last Scan</span><span class="value">18 sec ago</span></div>
+                        <div class="device-detail"><span class="label">Today's Scans</span><span class="value">215</span></div>
+                    </div>
+                    <div class="device-card">
+                        <div class="device-card-header">
+                            <span class="device-name">📟 ESP32-Node-03</span>
+                            <span class="device-status online"></span>
+                        </div>
+                        <div class="device-detail"><span class="label">Location</span><span class="value">Parking Gate</span></div>
+                        <div class="device-detail"><span class="label">IP Address</span><span class="value">192.168.1.103</span></div>
+                        <div class="device-detail"><span class="label">Firmware</span><span class="value">v2.4.0</span></div>
+                        <div class="device-detail"><span class="label">Last Scan</span><span class="value">45 sec ago</span></div>
+                        <div class="device-detail"><span class="label">Today's Scans</span><span class="value">189</span></div>
+                    </div>
+                    <div class="device-card">
+                        <div class="device-card-header">
+                            <span class="device-name">📱 Tablet-Display-01</span>
+                            <span class="device-status online"></span>
+                        </div>
+                        <div class="device-detail"><span class="label">Location</span><span class="value">Reception Desk</span></div>
+                        <div class="device-detail"><span class="label">IP Address</span><span class="value">192.168.1.200</span></div>
+                        <div class="device-detail"><span class="label">Display Mode</span><span class="value">Live Feed</span></div>
+                        <div class="device-detail"><span class="label">Resolution</span><span class="value">1920x1200</span></div>
+                        <div class="device-detail"><span class="label">Uptime</span><span class="value">99.8%</span></div>
+                    </div>
+                </div>
+
+                <!-- Live Scan Log & Floor Map -->
+                <div class="grid-2 mt-20">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📡 Live Scan Log</h3>
+                            <div class="panel-actions">
+                                <span class="status-badge active" id="scanCounter">Live — 847 scans today</span>
+                            </div>
+                        </div>
+                        <div class="scan-log">
+                            <div class="scan-entry">
+                                <div class="scan-type check-in">↓</div>
+                                <div class="scan-info">
+                                    <div class="name">Rajesh Kumar</div>
+                                    <div class="details">RFID: 4A:3B:C2:D1 • Node-01 Main Entrance</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:02:34</div>
+                                    <div>Check In</div>
+                                </div>
+                            </div>
+                            <div class="scan-entry">
+                                <div class="scan-type check-in">↓</div>
+                                <div class="scan-info">
+                                    <div class="name">Priya Sharma</div>
+                                    <div class="details">RFID: 7E:2F:A8:B5 • Node-01 Main Entrance</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:05:12</div>
+                                    <div>Check In</div>
+                                </div>
+                            </div>
+                            <div class="scan-entry">
+                                <div class="scan-type check-in">↓</div>
+                                <div class="scan-info">
+                                    <div class="name">Sneha Reddy</div>
+                                    <div class="details">RFID: 6B:5A:D3:C8 • Node-03 Parking Gate</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:08:45</div>
+                                    <div>Check In</div>
+                                </div>
+                            </div>
+                            <div class="scan-entry">
+                                <div class="scan-type check-out">↑</div>
+                                <div class="scan-info">
+                                    <div class="name">Arjun Mehta</div>
+                                    <div class="details">RFID: 2A:9C:F1:E3 • Node-02 Floor 2</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:12:18</div>
+                                    <div>Zone Exit</div>
+                                </div>
+                            </div>
+                            <div class="scan-entry">
+                                <div class="scan-type check-in">↓</div>
+                                <div class="scan-info">
+                                    <div class="name">Vikram Singh</div>
+                                    <div class="details">RFID: 3D:8E:B1:A6 • Node-01 Main Entrance</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:15:33</div>
+                                    <div>Check In</div>
+                                </div>
+                            </div>
+                            <div class="scan-entry">
+                                <div class="scan-type check-out">↑</div>
+                                <div class="scan-info">
+                                    <div class="name">Kavita Nair</div>
+                                    <div class="details">RFID: 8F:1A:D6:C4 • Node-01 Main Entrance</div>
+                                </div>
+                                <div class="scan-time">
+                                    <div class="time">09:22:07</div>
+                                    <div>Check Out</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>🗺 Live Floor Map</h3>
+                            <span class="status-badge online">14 Staff On-site</span>
+                        </div>
+                        <div class="panel-body" style="padding: 0;">
+                            <div class="floor-map" style="min-height: 380px;">
+                                <div class="floor-map-grid"></div>
+
+                                <div class="map-zone" style="top:20px; left:20px; width:200px; height:120px;">
+                                    <span class="zone-label">🏢 Reception</span>
+                                </div>
+                                <div class="map-zone" style="top:20px; right:20px; width:180px; height:120px;">
+                                    <span class="zone-label">💻 IT Lab</span>
+                                </div>
+                                <div class="map-zone" style="bottom:80px; left:20px; width:160px; height:100px;">
+                                    <span class="zone-label">🍽 Cafeteria</span>
+                                </div>
+                                <div class="map-zone" style="bottom:80px; right:20px; width:200px; height:100px;">
+                                    <span class="zone-label">📊 Operations</span>
+                                </div>
+                                <div class="map-zone" style="top:160px; left:40%; width:120px; height:80px; transform:translateX(-50%);">
+                                    <span class="zone-label">🏛 Lobby</span>
+                                </div>
+
+                                <div class="map-person" style="top:60px; left:80px; background:var(--accent-blue);">
+                                    RK<div class="person-pulse" style="border-color:var(--accent-blue);"></div>
+                                    <div class="tooltip">Rajesh Kumar — Reception</div>
+                                </div>
+                                <div class="map-person" style="top:80px; left:140px; background:var(--accent-green);">
+                                    PS<div class="person-pulse" style="border-color:var(--accent-green);"></div>
+                                    <div class="tooltip">Priya Sharma — Reception</div>
+                                </div>
+                                <div class="map-person" style="top:50px; right:80px; background:var(--accent-purple);">
+                                    AM<div class="person-pulse" style="border-color:var(--accent-purple);"></div>
+                                    <div class="tooltip">Arjun Mehta — IT Lab</div>
+                                </div>
+                                <div class="map-person" style="top:90px; right:50px; background:var(--accent-cyan);">
+                                    SR<div class="person-pulse" style="border-color:var(--accent-cyan);"></div>
+                                    <div class="tooltip">Sneha Reddy — IT Lab</div>
+                                </div>
+                                <div class="map-person" style="bottom:120px; left:60px; background:var(--accent-orange);">
+                                    VS<div class="person-pulse" style="border-color:var(--accent-orange);"></div>
+                                    <div class="tooltip">Vikram Singh — Cafeteria</div>
+                                </div>
+                                <div class="map-person" style="bottom:100px; right:90px; background:var(--accent-red);">
+                                    KN<div class="person-pulse" style="border-color:var(--accent-red);"></div>
+                                    <div class="tooltip">Kavita Nair — Operations</div>
+                                </div>
+                                <div class="map-person" style="top:180px; left:42%; background:var(--accent-blue);">
+                                    AP<div class="person-pulse" style="border-color:var(--accent-blue);"></div>
+                                    <div class="tooltip">Amit Patel — Lobby</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Summary -->
+                <div class="panel mt-20">
+                    <div class="panel-header">
+                        <h3>📊 Today's Attendance Summary</h3>
+                        <button class="btn btn-outline">Download Report</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>RFID Tag</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Hours</th>
+                                    <th>Zone</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Rajesh Kumar</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">4A:3B:C2:D1</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">09:02</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">—</td>
+                                    <td>6h 22m</td>
+                                    <td>Reception</td>
+                                    <td><span class="status-badge online">On-site</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Priya Sharma</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">7E:2F:A8:B5</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">09:05</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">—</td>
+                                    <td>6h 19m</td>
+                                    <td>Reception</td>
+                                    <td><span class="status-badge online">On-site</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Kavita Nair</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">8F:1A:D6:C4</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">08:45</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">09:22</td>
+                                    <td>0h 37m</td>
+                                    <td>—</td>
+                                    <td><span class="status-badge offline">Left</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Arjun Mehta</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">2A:9C:F1:E3</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">08:30</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">—</td>
+                                    <td>6h 54m</td>
+                                    <td>IT Lab</td>
+                                    <td><span class="status-badge online">On-site</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Vikram Singh</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">3D:8E:B1:A6</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">09:15</td>
+                                    <td style="font-family:'JetBrains Mono',monospace;">—</td>
+                                    <td>6h 09m</td>
+                                    <td>Cafeteria</td>
+                                    <td><span class="status-badge away">Break</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ BRANCHES SECTION ═══════════ -->
+            <div class="page-section" id="section-branches">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Branch Management</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">State-wise operational branches</p>
+                    </div>
+                    <button class="btn btn-primary" id="addBranchBtn">+ Add Branch</button>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 24px;">
+                    <div class="stat-card blue">
+                        <div class="stat-card-value" style="font-size:24px;">12</div>
+                        <div class="stat-card-label">Total Branches</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-value" style="font-size:24px;">11</div>
+                        <div class="stat-card-label">Active</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-card-value" style="font-size:24px;">1</div>
+                        <div class="stat-card-label">Setting Up</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-value" style="font-size:24px;">12</div>
+                        <div class="stat-card-label">Managers Assigned</div>
+                    </div>
+                </div>
+
+                <div class="branch-grid">
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Maharashtra</div>
+                        <div class="branch-code">BR-MH-001</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>342</span></div>
+                            <div>Rev: <span>₹3.2M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill blue" style="width:85%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Karnataka</div>
+                        <div class="branch-code">BR-KA-002</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>248</span></div>
+                            <div>Rev: <span>₹2.6M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill green" style="width:72%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Tamil Nadu</div>
+                        <div class="branch-code">BR-TN-003</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>396</span></div>
+                            <div>Rev: <span>₹3.8M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill purple" style="width:92%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Delhi</div>
+                        <div class="branch-code">BR-DL-004</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>189</span></div>
+                            <div>Rev: <span>₹1.9M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill blue" style="width:55%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Gujarat</div>
+                        <div class="branch-code">BR-GJ-005</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>215</span></div>
+                            <div>Rev: <span>₹2.3M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill green" style="width:64%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Andhra Pradesh</div>
+                        <div class="branch-code">BR-AP-006</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>287</span></div>
+                            <div>Rev: <span>₹3.0M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill orange" style="width:78%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Telangana</div>
+                        <div class="branch-code">BR-TS-007</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>264</span></div>
+                            <div>Rev: <span>₹2.8M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill blue" style="width:75%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Kerala</div>
+                        <div class="branch-code">BR-KL-008</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>156</span></div>
+                            <div>Rev: <span>₹1.7M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill green" style="width:48%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Rajasthan</div>
+                        <div class="branch-code">BR-RJ-009</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>198</span></div>
+                            <div>Rev: <span>₹2.1M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill purple" style="width:58%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 West Bengal</div>
+                        <div class="branch-code">BR-WB-010</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>134</span></div>
+                            <div>Rev: <span>₹1.4M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill orange" style="width:42%;"></div></div>
+                    </div>
+                    <div class="branch-card">
+                        <div class="branch-state">📍 Uttar Pradesh</div>
+                        <div class="branch-code">BR-UP-011</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>223</span></div>
+                            <div>Rev: <span>₹2.4M</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill blue" style="width:66%;"></div></div>
+                    </div>
+                    <div class="branch-card" style="border-style: dashed; opacity: 0.6;">
+                        <div class="branch-state">📍 Punjab</div>
+                        <div class="branch-code">BR-PB-012 (Setting Up)</div>
+                        <div class="branch-stats">
+                            <div>Staff: <span>12</span></div>
+                            <div>Rev: <span>—</span></div>
+                        </div>
+                        <div class="progress-bar mt-20"><div class="progress-fill green" style="width:15%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ ANALYTICS SECTION ═══════════ -->
+            <div class="page-section" id="section-analytics">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Reports & Analytics</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Comprehensive performance overview</p>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-outline">Export PDF</button>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="stat-card cyan">
+                        <div class="stat-card-icon" style="margin-bottom:12px;">📈</div>
+                        <div class="stat-card-value" style="font-size:24px;">₹24.8M</div>
+                        <div class="stat-card-label">Total Revenue (FY)</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-icon" style="margin-bottom:12px;">💹</div>
+                        <div class="stat-card-value" style="font-size:24px;">18.4%</div>
+                        <div class="stat-card-label">Growth Rate</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-card-icon" style="margin-bottom:12px;">🎯</div>
+                        <div class="stat-card-value" style="font-size:24px;">94.2%</div>
+                        <div class="stat-card-label">Target Achieved</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-icon" style="margin-bottom:12px;">⭐</div>
+                        <div class="stat-card-value" style="font-size:24px;">4.7/5</div>
+                        <div class="stat-card-label">Customer Rating</div>
+                    </div>
+                </div>
+
+                <div class="grid-2 mt-20">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Monthly Performance</h3>
+                        </div>
+                        <div class="chart-container">
+                            <div class="bar-chart" style="margin-bottom:30px; height:180px;">
+                                <div class="bar" style="height:40%; background:var(--accent-blue);"><span class="bar-value">₹1.5M</span><span class="bar-label">Jan</span></div>
+                                <div class="bar" style="height:55%; background:var(--accent-blue);"><span class="bar-value">₹1.8M</span><span class="bar-label">Feb</span></div>
+                                <div class="bar" style="height:45%; background:var(--accent-blue);"><span class="bar-value">₹1.6M</span><span class="bar-label">Mar</span></div>
+                                <div class="bar" style="height:65%; background:var(--accent-blue);"><span class="bar-value">₹2.1M</span><span class="bar-label">Apr</span></div>
+                                <div class="bar" style="height:60%; background:var(--accent-blue);"><span class="bar-value">₹2.0M</span><span class="bar-label">May</span></div>
+                                <div class="bar" style="height:75%; background:var(--accent-blue);"><span class="bar-value">₹2.4M</span><span class="bar-label">Jun</span></div>
+                                <div class="bar" style="height:70%; background:var(--accent-cyan);"><span class="bar-value">₹2.3M</span><span class="bar-label">Jul</span></div>
+                                <div class="bar" style="height:80%; background:var(--accent-cyan);"><span class="bar-value">₹2.6M</span><span class="bar-label">Aug</span></div>
+                                <div class="bar" style="height:85%; background:var(--accent-cyan);"><span class="bar-value">₹2.7M</span><span class="bar-label">Sep</span></div>
+                                <div class="bar" style="height:78%; background:var(--accent-cyan);"><span class="bar-value">₹2.5M</span><span class="bar-label">Oct</span></div>
+                                <div class="bar" style="height:90%; background:var(--accent-green);"><span class="bar-value">₹2.9M</span><span class="bar-label">Nov</span></div>
+                                <div class="bar" style="height:95%; background:var(--accent-green);"><span class="bar-value">₹3.1M</span><span class="bar-label">Dec</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Attendance Analytics</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div style="margin-bottom:20px;">
+                                <div class="flex-between" style="margin-bottom:6px;">
+                                    <span style="font-size:13px;">Present Rate</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--accent-green);">94.2%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill green" style="width:94%;"></div></div>
+                            </div>
+                            <div style="margin-bottom:20px;">
+                                <div class="flex-between" style="margin-bottom:6px;">
+                                    <span style="font-size:13px;">On-time Arrivals</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--accent-blue);">87.5%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill blue" style="width:87%;"></div></div>
+                            </div>
+                            <div style="margin-bottom:20px;">
+                                <div class="flex-between" style="margin-bottom:6px;">
+                                    <span style="font-size:13px;">RFID Scan Success</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--accent-purple);">99.1%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill purple" style="width:99%;"></div></div>
+                            </div>
+                            <div style="margin-bottom:20px;">
+                                <div class="flex-between" style="margin-bottom:6px;">
+                                    <span style="font-size:13px;">Average Work Hours</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--accent-orange);">8.2 hrs</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill orange" style="width:82%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ ACCESS CONTROL SECTION ═══════════ -->
+            <div class="page-section" id="section-access">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Access Control Matrix</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Role-based permission management</p>
+                    </div>
+                    <button class="btn btn-primary">Edit Permissions</button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Permission Matrix</h3>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="access-matrix">
+                            <thead>
+                                <tr>
+                                    <th style="min-width:200px;">Module / Feature</th>
+                                    <th>🟣 Owner</th>
+                                    <th>🔵 Director</th>
+                                    <th>🔷 CEO</th>
+                                    <th>🟢 Manager</th>
+                                    <th>🟡 Employee</th>
+                                    <th>🔴 Customer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Full System Control</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>System Configuration</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Access Control Management</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>All Branch Overview</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Financial Reports (All)</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>RFID Staff Tracking (All)</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-limited">STATE</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Staff Management</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-limited">STATE</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Branch Operations</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-limited">STATE</span></td>
+                                    <td><span class="access-limited">STATE</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Own Attendance View</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-cross">✕</span></td>
+                                </tr>
+                                <tr>
+                                    <td>View Products</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Buy Products</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Submit Inquiries</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Contact Support</td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                    <td><span class="access-check">✓</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel mt-20">
+                    <div class="panel-header">
+                        <h3>Hierarchy Structure</h3>
+                    </div>
+                    <div class="panel-body" style="text-align:center; padding: 40px;">
+                        <div style="display:inline-flex; flex-direction:column; align-items:center; gap: 12px;">
+                            <div style="padding:14px 32px; background:rgba(168,85,247,0.15); border:1px solid rgba(168,85,247,0.3); border-radius:10px; color:#a855f7; font-weight:700;">🟣 OWNER — Full Access</div>
+                            <div style="color:var(--midnight-glow); font-size:20px;">↓</div>
+                            <div style="padding:14px 32px; background:rgba(74,108,247,0.15); border:1px solid rgba(74,108,247,0.3); border-radius:10px; color:#4a6cf7; font-weight:700;">🔵 DIRECTOR</div>
+                            <div style="color:var(--midnight-glow); font-size:20px;">↓</div>
+                            <div style="padding:14px 32px; background:rgba(0,212,255,0.15); border:1px solid rgba(0,212,255,0.3); border-radius:10px; color:#00d4ff; font-weight:700;">🔷 CEO</div>
+                            <div style="color:var(--midnight-glow); font-size:20px;">↓</div>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                                <div style="padding:12px 20px; background:rgba(0,230,118,0.15); border:1px solid rgba(0,230,118,0.3); border-radius:10px; color:#00e676; font-weight:700; font-size:13px;">🟢 MGR - Maharashtra</div>
+                                <div style="padding:12px 20px; background:rgba(0,230,118,0.15); border:1px solid rgba(0,230,118,0.3); border-radius:10px; color:#00e676; font-weight:700; font-size:13px;">🟢 MGR - Karnataka</div>
+                                <div style="padding:12px 20px; background:rgba(0,230,118,0.15); border:1px solid rgba(0,230,118,0.3); border-radius:10px; color:#00e676; font-weight:700; font-size:13px;">🟢 MGR - Tamil Nadu</div>
+                                <div style="padding:12px 20px; background:rgba(0,230,118,0.15); border:1px solid rgba(0,230,118,0.3); border-radius:10px; color:#00e676; font-weight:700; font-size:13px;">🟢 MGR - Delhi</div>
+                            </div>
+                            <div style="color:var(--midnight-glow); font-size:20px;">↓</div>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                                <div style="padding:10px 16px; background:rgba(255,170,0,0.15); border:1px solid rgba(255,170,0,0.3); border-radius:10px; color:#ffaa00; font-weight:600; font-size:12px;">🟡 Employees (State-Locked)</div>
+                            </div>
+                            <div style="color:var(--midnight-glow); font-size:20px;">↓</div>
+                            <div style="padding:14px 32px; background:rgba(255,61,113,0.15); border:1px solid rgba(255,61,113,0.3); border-radius:10px; color:#ff3d71; font-weight:700;">🔴 CUSTOMER — View · Buy · Inquire · Contact</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ SETTINGS SECTION ═══════════ -->
+            <div class="page-section" id="section-settings">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">System Settings</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Configure system preferences</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-header"><h3>General Settings</h3></div>
+                        <div class="panel-body">
+                            <div class="form-field">
+                                <label>Organization Name</label>
+                                <input type="text" value="SILENT..MARK Enterprises">
+                            </div>
+                            <div class="form-field">
+                                <label>Domain URL</label>
+                                <input type="text" value="silentmark.com">
+                            </div>
+                            <div class="form-field">
+                                <label>Admin Email</label>
+                                <input type="email" value="admin@silentmark.com">
+                            </div>
+                            <div class="form-field">
+                                <label>Timezone</label>
+                                <select>
+                                    <option>Asia/Kolkata (IST +5:30)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3>RFID System Config</h3></div>
+                        <div class="panel-body">
+                            <div class="form-field">
+                                <label>ESP32 Firmware Version</label>
+                                <input type="text" value="v2.4.1" readonly style="opacity:0.6;">
+                            </div>
+                            <div class="form-field">
+                                <label>RFID Frequency</label>
+                                <input type="text" value="13.56 MHz (NFC/MIFARE)">
+                            </div>
+                            <div class="form-field">
+                                <label>WiFi SSID</label>
+                                <input type="text" value="SILENTMARK-INTERNAL">
+                            </div>
+                            <div class="form-field">
+                                <label>Database Endpoint</label>
+                                <input type="text" value="db.silentmark.com:5432">
+                            </div>
+                            <button class="btn btn-primary">Update Config</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ CUSTOMER VIEW SECTION ═══════════ -->
+            <div class="page-section" id="section-customer-view">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px;">Product Catalog</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Browse our products and services</p>
+                    </div>
+                    <div class="search-bar" style="width:250px;">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img">📡</div>
+                        <div class="product-info">
+                            <h4>RFID Access Module</h4>
+                            <div class="price">₹12,499</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">📟</div>
+                        <div class="product-info">
+                            <h4>ESP32 Controller Kit</h4>
+                            <div class="price">₹3,999</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">💳</div>
+                        <div class="product-info">
+                            <h4>NFC Staff Cards (50)</h4>
+                            <div class="price">₹7,500</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">📱</div>
+                        <div class="product-info">
+                            <h4>Tablet Display Unit</h4>
+                            <div class="price">₹24,999</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🔧</div>
+                        <div class="product-info">
+                            <h4>Full Tracking Setup</h4>
+                            <div class="price">₹89,999</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">☁</div>
+                        <div class="product-info">
+                            <h4>Cloud DB License</h4>
+                            <div class="price">₹4,999/mo</div>
+                            <button class="product-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ CUSTOMER BUY SECTION ═══════════ -->
+            <div class="page-section" id="section-customer-buy">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px;">Purchase</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Complete your order</p>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-header"><h3>Order Form</h3></div>
+                        <div class="panel-body">
+                            <div class="form-field">
+                                <label>Select Product</label>
+                                <select>
+                                    <option>RFID Access Module — ₹12,499</option>
+                                    <option>ESP32 Controller Kit — ₹3,999</option>
+                                    <option>NFC Staff Cards (50) — ₹7,500</option>
+                                    <option>Tablet Display Unit — ₹24,999</option>
+                                    <option>Full Tracking Setup — ₹89,999</option>
+                                    <option>Cloud DB License — ₹4,999/mo</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Quantity</label>
+                                <input type="number" value="1" min="1">
+                            </div>
+                            <div class="form-field">
+                                <label>Delivery Address</label>
+                                <textarea placeholder="Enter your full address..."></textarea>
+                            </div>
+                            <button class="btn btn-success" style="width:100%; padding:14px; font-size:15px;">Place Order →</button>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3>Order Summary</h3></div>
+                        <div class="panel-body">
+                            <div style="padding:20px 0; border-bottom: 1px solid var(--glass-border);">
+                                <div class="flex-between" style="margin-bottom:12px;"><span style="color:var(--silver-dark);">Subtotal</span><span style="color:var(--silver-bright); font-weight:600;">₹12,499</span></div>
+                                <div class="flex-between" style="margin-bottom:12px;"><span style="color:var(--silver-dark);">GST (18%)</span><span style="color:var(--silver-bright); font-weight:600;">₹2,250</span></div>
+                                <div class="flex-between" style="margin-bottom:12px;"><span style="color:var(--silver-dark);">Shipping</span><span style="color:var(--accent-green); font-weight:600;">FREE</span></div>
+                            </div>
+                            <div class="flex-between" style="padding-top:16px;">
+                                <span style="font-size:16px; font-weight:700; color:var(--silver-bright);">Total</span>
+                                <span style="font-size:20px; font-weight:800; color:var(--accent-blue);">₹14,749</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ CUSTOMER INQUIRE SECTION ═══════════ -->
+            <div class="page-section" id="section-customer-inquire">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px;">Submit Inquiry</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Have a question? We're here to help.</p>
+                    </div>
+                </div>
+                <div class="panel" style="max-width:700px;">
+                    <div class="panel-header"><h3>Inquiry Form</h3></div>
+                    <div class="panel-body">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Your name">
+                            </div>
+                            <div class="form-field">
+                                <label>Email</label>
+                                <input type="email" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label>Subject</label>
+                            <select>
+                                <option>Product Information</option>
+                                <option>Pricing & Plans</option>
+                                <option>Technical Support</option>
+                                <option>Partnership Inquiry</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Message</label>
+                            <textarea placeholder="Describe your inquiry in detail..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%; padding:14px; font-size:15px;">Submit Inquiry</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ CUSTOMER CONTACT SECTION ═══════════ -->
+            <div class="page-section" id="section-customer-contact">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px;">Contact Us</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Get in touch with our team</p>
+                    </div>
+                </div>
+                <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="panel">
+                        <div class="panel-body text-center" style="padding:32px;">
+                            <div style="font-size:40px; margin-bottom:16px;">📧</div>
+                            <h4 style="color:var(--silver-bright); margin-bottom:8px;">Email</h4>
+                            <p style="color:var(--accent-blue); font-weight:600;">support@silentmark.com</p>
+                            <p style="color:var(--silver-dark); font-size:13px; margin-top:4px;">sales@silentmark.com</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-body text-center" style="padding:32px;">
+                            <div style="font-size:40px; margin-bottom:16px;">📞</div>
+                            <h4 style="color:var(--silver-bright); margin-bottom:8px;">Phone</h4>
+                            <p style="color:var(--accent-blue); font-weight:600;">+91 1800-XXX-XXXX</p>
+                            <p style="color:var(--silver-dark); font-size:13px; margin-top:4px;">Mon-Sat, 9AM - 6PM IST</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-body text-center" style="padding:32px;">
+                            <div style="font-size:40px; margin-bottom:16px;">📍</div>
+                            <h4 style="color:var(--silver-bright); margin-bottom:8px;">Headquarters</h4>
+                            <p style="color:var(--accent-blue); font-weight:600;">SILENT..MARK Tower</p>
+                            <p style="color:var(--silver-dark); font-size:13px; margin-top:4px;">Tech Park, Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel mt-20" style="max-width:700px;">
+                    <div class="panel-header"><h3>Send a Message</h3></div>
+                    <div class="panel-body">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Name</label>
+                                <input type="text" placeholder="Your name">
+                            </div>
+                            <div class="form-field">
+                                <label>Email</label>
+                                <input type="email" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label>Phone</label>
+                            <input type="tel" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div class="form-field">
+                            <label>Message</label>
+                            <textarea placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%; padding:14px; font-size:15px;">Send Message</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ FINANCE SECTION ═══════════ -->
+            <div class="page-section" id="section-finance">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Financial Overview</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Revenue, expenses, and financial health</p>
+                    </div>
+                </div>
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">💰</div>
+                            <span class="stat-card-trend up">↑ 12%</span>
+                        </div>
+                        <div class="stat-card-value" style="font-size:26px;">₹24.8M</div>
+                        <div class="stat-card-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">📉</div>
+                            <span class="stat-card-trend down">↑ 4%</span>
+                        </div>
+                        <div class="stat-card-value" style="font-size:26px;">₹18.2M</div>
+                        <div class="stat-card-label">Total Expenses</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">💎</div>
+                            <span class="stat-card-trend up">↑ 24%</span>
+                        </div>
+                        <div class="stat-card-value" style="font-size:26px;">₹6.6M</div>
+                        <div class="stat-card-label">Net Profit</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">📊</div>
+                        </div>
+                        <div class="stat-card-value" style="font-size:26px;">26.6%</div>
+                        <div class="stat-card-label">Profit Margin</div>
+                    </div>
+                </div>
+
+                <div class="panel mt-20">
+                    <div class="panel-header">
+                        <h3>Recent Transactions</h3>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Description</th>
+                                    <th>Branch</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">TXN-2024-4821</td>
+                                    <td>Payroll - Karnataka</td>
+                                    <td>Karnataka</td>
+                                    <td style="color:var(--accent-red); font-weight:600;">-₹4,200,000</td>
+                                    <td><span class="status-badge inactive">Expense</span></td>
+                                    <td>Today</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">TXN-2024-4820</td>
+                                    <td>Client Payment - Project Alpha</td>
+                                    <td>Maharashtra</td>
+                                    <td style="color:var(--accent-green); font-weight:600;">+₹1,850,000</td>
+                                    <td><span class="status-badge active">Revenue</span></td>
+                                    <td>Today</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">TXN-2024-4819</td>
+                                    <td>RFID Equipment Purchase</td>
+                                    <td>Tamil Nadu</td>
+                                    <td style="color:var(--accent-red); font-weight:600;">-₹325,000</td>
+                                    <td><span class="status-badge inactive">Expense</span></td>
+                                    <td>Yesterday</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ CUSTOMERS MGMT SECTION ═══════════ -->
+            <div class="page-section" id="section-customers">
+                <div class="flex-between mb-20">
+                    <div>
+                        <h2 style="color: var(--silver-bright); font-size: 20px; margin-bottom: 4px;">Customer Management</h2>
+                        <p style="color: var(--silver-dark); font-size: 14px;">Manage customer accounts and inquiries</p>
+                    </div>
+                    <button class="btn btn-primary">+ Add Customer</button>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 24px;">
+                    <div class="stat-card cyan">
+                        <div class="stat-card-value" style="font-size:24px;">18,432</div>
+                        <div class="stat-card-label">Total Customers</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-value" style="font-size:24px;">1,247</div>
+                        <div class="stat-card-label">New This Month</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-card-value" style="font-size:24px;">89</div>
+                        <div class="stat-card-label">Pending Inquiries</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-value" style="font-size:24px;">4.7★</div>
+                        <div class="stat-card-label">Satisfaction</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h3>Recent Customers</h3></div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Branch</th>
+                                    <th>Orders</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Ananya Gupta</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">CUS-18432</td>
+                                    <td>ananya@email.com</td>
+                                    <td>Maharashtra</td>
+                                    <td>12</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Rohan Verma</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">CUS-18431</td>
+                                    <td>rohan@email.com</td>
+                                    <td>Delhi</td>
+                                    <td>3</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:600; color:var(--silver-bright);">Meera Joshi</td>
+                                    <td style="font-family:'JetBrains Mono',monospace; font-size:12px;">CUS-18430</td>
+                                    <td>meera@email.com</td>
+                                    <td>Karnataka</td>
+                                    <td>7</td>
+                                    <td><span class="status-badge pending">Inquiry</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ MODAL ═══════════ -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Staff</h3>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <div class="form-row">
+                <div class="form-field">
+                    <label>First Name</label>
+                    <input type="text" placeholder="Enter first name">
+                </div>
+                <div class="form-field">
+                    <label>Last Name</label>
+                    <input type="text" placeholder="Enter last name">
+                </div>
+            </div>
+            <div class="form-field">
+                <label>Email</label>
+                <input type="email" placeholder="employee@silentmark.com">
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Role</label>
+                    <select>
+                        <option>Employee</option>
+                        <option>Manager</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>Branch / State</label>
+                    <select>
+                        <option>Maharashtra</option>
+                        <option>Karnataka</option>
+                        <option>Tamil Nadu</option>
+                        <option>Delhi</option>
+                        <option>Gujarat</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-field">
+                <label>RFID Tag ID</label>
+                <input type="text" placeholder="RF-XX:XX:XX:XX" style="font-family:'JetBrains Mono',monospace;">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="closeModal()">Add Staff</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   SILENT..MARK — CORE APPLICATION LOGIC
+   ═══════════════════════════════════════════════════════════ */
+
+// ── Role Configuration ──
+const ROLES = {
+    owner: {
+        label: 'Owner',
+        level: 6,
+        color: '#a855f7',
+        icon: '🟣',
+        initial: 'O',
+        name: 'System Owner',
+        stateRequired: false
+    },
+    director: {
+        label: 'Director',
+        level: 5,
+        color: '#4a6cf7',
+        icon: '🔵',
+        initial: 'D',
+        name: 'Director',
+        stateRequired: false
+    },
+    ceo: {
+        label: 'CEO',
+        level: 4,
+        color: '#00d4ff',
+        icon: '🔷',
+        initial: 'C',
+        name: 'Chief Executive Officer',
+        stateRequired: false
+    },
+    manager: {
+        label: 'Manager',
+        level: 3,
+        color: '#00e676',
+        icon: '🟢',
+        initial: 'M',
+        name: 'Branch Manager',
+        stateRequired: true
+    },
+    employee: {
+        label: 'Employee',
+        level: 2,
+        color: '#ffaa00',
+        icon: '🟡',
+        initial: 'E',
+        name: 'Staff Employee',
+        stateRequired: true
+    },
+    customer: {
+        label: 'Customer',
+        level: 1,
+        color: '#ff3d71',
+        icon: '🔴',
+        initial: 'C',
+        name: 'Customer',
+        stateRequired: false
+    }
+};
+
+// ── Navigation Configuration ──
+const NAV_CONFIG = {
+    owner: [
+        { section: 'main', items: [
+            { id: 'dashboard', icon: '📊', label: 'Dashboard', section: 'dashboard' },
+            { id: 'tracking', icon: '📡', label: 'RFID Tracking', section: 'tracking', badge: 'Live' },
+            { id: 'staff', icon: '👥', label: 'Staff Management', section: 'staff' },
+        ]},
+        { section: 'operations', items: [
+            { id: 'branches', icon: '🏢', label: 'Branches', section: 'branches' },
+            { id: 'customers', icon: '🛒', label: 'Customers', section: 'customers' },
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance' },
+            { id: 'analytics', icon: '📈', label: 'Analytics', section: 'analytics' },
+        ]},
+        { section: 'system', items: [
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access' },
+            { id: 'settings', icon: '⚙', label: 'Settings', section: 'settings' },
+        ]}
+    ],
+    director: [
+        { section: 'main', items: [
+            { id: 'dashboard', icon: '📊', label: 'Dashboard', section: 'dashboard' },
+            { id: 'tracking', icon: '📡', label: 'RFID Tracking', section: 'tracking', badge: 'Live' },
+            { id: 'staff', icon: '👥', label: 'Staff Management', section: 'staff' },
+        ]},
+        { section: 'operations', items: [
+            { id: 'branches', icon: '🏢', label: 'Branches', section: 'branches' },
+            { id: 'customers', icon: '🛒', label: 'Customers', section: 'customers' },
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance' },
+            { id: 'analytics', icon: '📈', label: 'Analytics', section: 'analytics' },
+        ]},
+        { section: 'system', items: [
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access' },
+            { id: 'settings', icon: '⚙', label: 'Settings', section: 'settings' },
+        ]}
+    ],
+    ceo: [
+        { section: 'main', items: [
+            { id: 'dashboard', icon: '📊', label: 'Dashboard', section: 'dashboard' },
+            { id: 'tracking', icon: '📡', label: 'RFID Tracking', section: 'tracking', badge: 'Live' },
+            { id: 'staff', icon: '👥', label: 'Staff Management', section: 'staff' },
+        ]},
+        { section: 'operations', items: [
+            { id: 'branches', icon: '🏢', label: 'Branches', section: 'branches' },
+            { id: 'customers', icon: '🛒', label: 'Customers', section: 'customers' },
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance' },
+            { id: 'analytics', icon: '📈', label: 'Analytics', section: 'analytics' },
+        ]},
+        { section: 'system', items: [
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access', locked: true },
+            { id: 'settings', icon: '⚙', label: 'Settings', section: 'settings', locked: true },
+        ]}
+    ],
+    manager: [
+        { section: 'main', items: [
+            { id: 'dashboard', icon: '📊', label: 'Dashboard', section: 'dashboard' },
+            { id: 'tracking', icon: '📡', label: 'RFID Tracking', section: 'tracking', badge: 'State' },
+            { id: 'staff', icon: '👥', label: 'My Staff', section: 'staff' },
+        ]},
+        { section: 'operations', items: [
+            { id: 'branches', icon: '🏢', label: 'My Branch', section: 'branches' },
+            { id: 'customers', icon: '🛒', label: 'Customers', section: 'customers' },
+            { id: 'analytics', icon: '📈', label: 'Reports', section: 'analytics' },
+        ]},
+        { section: 'restricted', items: [
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance', locked: true },
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access', locked: true },
+            { id: 'settings', icon: '⚙', label: 'Settings', section: 'settings', locked: true },
+        ]}
+    ],
+    employee: [
+        { section: 'main', items: [
+            { id: 'dashboard', icon: '📊', label: 'Dashboard', section: 'dashboard' },
+        ]},
+        { section: 'my area', items: [
+            { id: 'branches', icon: '🏢', label: 'My Branch', section: 'branches' },
+        ]},
+        { section: 'restricted', items: [
+            { id: 'tracking', icon: '📡', label: 'RFID Tracking', section: 'tracking', locked: true },
+            { id: 'staff', icon: '👥', label: 'Staff Mgmt', section: 'staff', locked: true },
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance', locked: true },
+            { id: 'analytics', icon: '📈', label: 'Analytics', section: 'analytics', locked: true },
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access', locked: true },
+            { id: 'settings', icon: '⚙', label: 'Settings', section: 'settings', locked: true },
+        ]}
+    ],
+    customer: [
+        { section: 'portal', items: [
+            { id: 'dashboard', icon: '🏠', label: 'Home', section: 'dashboard' },
+            { id: 'customer-view', icon: '👁', label: 'View Products', section: 'customer-view' },
+            { id: 'customer-buy', icon: '🛒', label: 'Buy', section: 'customer-buy' },
+            { id: 'customer-inquire', icon: '💬', label: 'Inquire', section: 'customer-inquire' },
+            { id: 'customer-contact', icon: '📞', label: 'Contact', section: 'customer-contact' },
+        ]},
+        { section: 'restricted', items: [
+            { id: 'staff', icon: '👥', label: 'Staff Mgmt', section: 'staff', locked: true },
+            { id: 'tracking', icon: '📡', label: 'RFID System', section: 'tracking', locked: true },
+            { id: 'branches', icon: '🏢', label: 'Branches', section: 'branches', locked: true },
+            { id: 'finance', icon: '💰', label: 'Finance', section: 'finance', locked: true },
+            { id: 'analytics', icon: '📈', label: 'Analytics', section: 'analytics', locked: true },
+            { id: 'access', icon: '🔐', label: 'Access Control', section: 'access', locked: true },
+        ]}
+    ]
+};
+
+// ── State ──
+let currentRole = '';
+let currentState = '';
+
+// ── Login Handlers ──
+function handleRoleChange() {
+    const role = document.getElementById('roleSelect').value;
+    const stateGroup = document.getElementById('stateGroup');
+    if (role === 'manager' || role === 'employee') {
+        stateGroup.classList.add('visible');
+    } else {
+        stateGroup.classList.remove('visible');
+    }
+}
+
+function quickRole(role) {
+    document.getElementById('roleSelect').value = role;
+    handleRoleChange();
+    if (role === 'manager' || role === 'employee') {
+        document.getElementById('stateSelect').value = 'karnataka';
+    }
+    document.getElementById('usernameInput').value = role + '@silentmark.com';
+}
+
+function handleLogin() {
+    const role = document.getElementById('roleSelect').value;
+    if (!role) { alert('Please select a role'); return; }
+
+    if ((role === 'manager' || role === 'employee') && !document.getElementById('stateSelect').value) {
+        alert('Please select your state/branch');
+        return;
+    }
+
+    currentRole = role;
+    currentState = document.getElementById('stateSelect').value;
+
+    // Hide login, show app
+    document.getElementById('loginPage').classList.add('hidden');
+    setTimeout(() => {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainApp').classList.add('active');
+        initializeApp();
+    }, 600);
+}
+
+// ── Initialize App ──
+function initializeApp() {
+    const roleConfig = ROLES[currentRole];
+
+    // Update user info
+    document.getElementById('userAvatar').textContent = roleConfig.initial;
+    document.getElementById('userAvatar').className = 'user-avatar ' + currentRole;
+    document.getElementById('userName').textContent = roleConfig.name;
+    document.getElementById('userRoleTag').textContent = roleConfig.label;
+    document.getElementById('userRoleTag').className = 'user-role-tag ' + currentRole;
+
+    const stateLabel = document.getElementById('userStateLabel');
+    if (currentState) {
+        stateLabel.textContent = '📍 ' + formatState(currentState);
+        stateLabel.style.display = 'block';
+    } else {
+        stateLabel.style.display = 'none';
+    }
+
+    // Build navigation
+    buildNavigation();
+
+    // Show appropriate dashboard
+    if (currentRole === 'customer') {
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('customerDashboard').style.display = 'block';
+    } else {
+        document.getElementById('adminDashboard').style.display = 'block';
+        document.getElementById('customerDashboard').style.display = 'none';
+    }
+
+    // Navigate to dashboard
+    navigateTo('dashboard');
+}
+
+function buildNavigation() {
+    const nav = document.getElementById('sidebarNav');
+    const sections = NAV_CONFIG[currentRole];
+    let html = '';
+
+    sections.forEach(section => {
+        html += `<div class="nav-section">`;
+        html += `<div class="nav-section-title">${section.section}</div>`;
+        section.items.forEach(item => {
+            const isLocked = item.locked || false;
+            html += `<div class="nav-item ${isLocked ? 'locked' : ''}" 
+                          data-section="${item.section}" 
+                          id="nav-${item.id}"
+                          onclick="${isLocked ? '' : `navigateTo('${item.section}')`}">
+                        <span class="icon">${item.icon}</span>
+                        <span>${item.label}</span>
+                        ${item.badge ? `<span class="badge ${item.badge === 'Live' ? 'green' : ''}">${item.badge}</span>` : ''}
+                        ${isLocked ? '<span class="lock-icon">🔒</span>' : ''}
+                     </div>`;
+        });
+        html += `</div>`;
+    });
+
+    nav.innerHTML = html;
+}
+
+function navigateTo(sectionId) {
+    // Hide all sections
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+
+    // Show target section
+    const target = document.getElementById('section-' + sectionId);
+    if (target) target.classList.add('active');
+
+    // Update nav active state
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navItem = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+    if (navItem) navItem.classList.add('active');
+
+    // Update topbar
+    const titles = {
+        'dashboard': 'Dashboard',
+        'tracking': 'RFID Staff Tracking',
+        'staff': 'Staff Management',
+        'branches': 'Branch Management',
+        'customers': 'Customer Management',
+        'finance': 'Financial Overview',
+        'analytics': 'Reports & Analytics',
+        'access': 'Access Control',
+        'settings': 'System Settings',
+        'customer-view': 'Product Catalog',
+        'customer-buy': 'Purchase',
+        'customer-inquire': 'Submit Inquiry',
+        'customer-contact': 'Contact Us'
+    };
+
+    document.getElementById('pageTitle').textContent = titles[sectionId] || 'Dashboard';
+    document.getElementById('breadcrumbCurrent').textContent = titles[sectionId] || 'Dashboard';
+
+    // Close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+function handleLogout() {
+    document.getElementById('mainApp').classList.remove('active');
+    document.getElementById('loginPage').style.display = 'flex';
+    setTimeout(() => {
+        document.getElementById('loginPage').classList.remove('hidden');
+    }, 50);
+    currentRole = '';
+    currentState = '';
+}
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+function openModal(type) {
+    document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function formatState(slug) {
+    return slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+// Close modal on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// Close sidebar on outside click (mobile)
+document.addEventListener('click', function(e) {
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.querySelector('.mobile-toggle');
+    if (sidebar.classList.contains('open') && 
+        !sidebar.contains(e.target) && 
+        !toggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+    }
+});
+
+// Simulate live scan counter
+setInterval(() => {
+    const counter = document.getElementById('scanCounter');
+    if (counter) {
+        const current = parseInt(counter.textContent.match(/\d+/)?.[0] || 847);
+        counter.textContent = `Live — ${current + Math.floor(Math.random() * 3)} scans today`;
+    }
+}, 5000);
+</script>
+
+</body>
+</html>
